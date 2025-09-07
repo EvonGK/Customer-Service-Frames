@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Design with Background Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .design-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 50px;
+        }
+
+        #user-background {
+            position: absolute;
+            top: 18%;
+            left: 10%;
+            width: 320px;
+            height: 200px;
+            object-fit: cover;
+            display: none;
+        }
+
+        .fixed-image {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        input[type="file"] {
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload a Background Image</h1>
+
+    <div class="design-container" id="capture-area">
+        <!-- User's uploaded background -->
+        <img id="user-background" alt="User uploaded background" crossOrigin="anonymous">
+        
+        <!-- Fixed foreground image -->
+        <img src="images/image1.jpeg" class="fixed-image" alt="Fixed Foreground Image" crossOrigin="anonymous">
+    </div>
+
+    <div>
+        <input type="file" id="background-upload" accept="image/*">
+    </div>
+
+    <button id="download-btn">Download Design</button>
+
+    <!-- Include html2canvas library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        document.getElementById('background-upload').addEventListener('change', function(event) {
+            const userBackground = document.getElementById('user-background');
+            const file = event.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    userBackground.src = e.target.result;
+                    userBackground.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+          // Handle download button click
+          document.getElementById('download-btn').addEventListener('click', function() {
+            const captureArea = document.getElementById('capture-area');
+
+            html2canvas(captureArea).then(function(canvas) {
+                // Create a link to download the image
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/jpg');
+                link.download = 'custom-design.jpg';
+                link.click();
+            });
+        });
+    </script>
+</body>
+</html>

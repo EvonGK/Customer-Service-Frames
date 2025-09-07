@@ -1,0 +1,115 @@
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    padding: 2vw; /* Use viewport width to ensure padding scales with window size */
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2vh; /* Use viewport height for consistent spacing across devices */
+    background-color: #4CAF50;
+    color: white;
+    font-size: 2vw; /* Scales the font size with the viewport width */
+}
+
+/* Main Content */
+#content {
+    margin: 5vh auto; /* Viewport height to ensure spacing adjusts with screen height */
+    max-width: 80vw;  /* Viewport width for general content size */
+    text-align: center;
+}
+
+label {
+    font-size: 1.5rem; /* Fixed relative size for text, good for form labels */
+    margin-right: 1vw; /* Viewport width for spacing */
+}
+
+select {
+    padding: 0.5rem;   /* Fixed relative padding for better control */
+    font-size: 1.2rem; /* Fixed size for consistency */
+}
+
+p#messageDisplay {
+    margin: 3vh 0;      /* Viewport height for vertical spacing */
+    font-size: 1.5rem;  /* Fixed size for readability */
+}
+
+/* Image Frame */
+#imageFrame {
+    margin: 3vh 0;      /* Vertical spacing with viewport height */
+}
+
+#imageFrame img {
+    width: 100%;        /* Fill the entire available width of the parent */
+    max-width: 60vw;    /* Image scales based on the viewport width */
+    height: auto;       /* Maintain aspect ratio */
+    border: 0.1rem solid #ddd;  /* Fixed border size */
+    padding: 1rem;      /* Fixed padding around the image */
+}
+
+/* Button Styling */
+button {
+    padding: 1rem 2rem;     /* Fixed padding for better click area */
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;      /* Fixed font size */
+    border-radius: 0.5rem;  /* Fixed corner rounding */
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Media Queries for Responsiveness */
+@media (min-width: 1200px) {
+    body {
+        font-size: 1.125rem;  /* Scale font size based on large screens */
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    body {
+        font-size: 1.1rem;    /* Medium screens */
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    body {
+        font-size: 1.05rem;   /* Smaller tablets */
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        font-size: 1rem;      /* Adjust font size for mobile */
+    }
+
+    #content {
+        max-width: 90vw;      /* Allow more width for content on smaller screens */
+    }
+
+    #imageFrame img {
+        max-width: 80vw;      /* Scale image width to fit smaller devices */
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 0.9rem;    /* Even smaller font for tiny devices */
+    }
+
+    select, button {
+        font-size: 1rem;      /* Adjust form and button sizes for mobile */
+    }
+}
